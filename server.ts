@@ -327,21 +327,117 @@ function parseScriptIntoSegments(taggedText: string): SpeechSegment[] {
     validSegments.push(seg);
   }
 
-  // Cap at 5 segments to keep multi-emotion stitching fast and cohesive
-  if (validSegments.length > 5) {
-    const merged: SpeechSegment[] = validSegments.slice(0, 4);
-    const remainderText = validSegments
-      .slice(4)
-      .map((s) => s.text)
-      .join(' ');
-    merged.push({
-      deliveryTag: validSegments[4].deliveryTag,
-      text: remainderText,
-    });
-    return merged;
+  // Sub-split any long segment so unlimited scripts synthesize cleanly within TTS output token limits
+  const chunkedSegments: SpeechSegment[] = [];
+  for (const seg of validSegments) {
+    if (seg.text.length <= 1800) {
+      chunkedSegments.push(seg);
+    } else {
+      for (const piece of splitTextIntoChunks(seg.text, 1800)) {
+        chunkedSegments.push({
+          deliveryTag: seg.deliveryTag,
+          text: piece,
+        });
+      }
+    }
   }
 
-  return validSegments;
+  return chunkedSegments;
+}
+
+function splitTextIntoChunks(text: string, maxChars: number): string[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  if (trimmed.length <= maxChars) return [trimmed];
+
+  const chunks: string[] = [];
+  const paragraphs = trimmed.split(/\n{2,}/);
+  let current = '';
+
+  const pushCurrent = () => {
+    const clean = current.trim();
+    if (clean) chunks.push(clean);
+    current = '';
+  };
+
+  for (const para of paragraphs) {
+    const cleanPara = para.trim();
+    if (!cleanPara) continue;
+
+    if (cleanPara.length <= maxChars) {
+      const candidate = current ? `${current}\n\n${cleanPara}` : cleanPara;
+      if (candidate.length <= maxChars) {
+        current = candidate;
+      } else {
+        pushCurrent();
+        current = cleanPara;
+      }
+      continue;
+    }
+
+    // Split oversized paragraph by sentence boundaries
+    const sentences = cleanPara.split(/(?<=[.!?])\s+/);
+    for (const sentence of sentences) {
+      const cleanSentence = sentence.trim();
+      if (!cleanSentence) continue;
+
+      if (cleanSentence.length <= maxChars) {
+        const candidate = current ? `${current} ${cleanSentence}` : cleanSentence;
+        if (candidate.length <= maxChars) {
+          current = candidate;
+        } else {
+          pushCurrent();
+          current = cleanSentence;
+        }
+        continue;
+      }
+
+      // Hard-split any single gigantic sentence on spaces
+      const words = cleanSentence.split(/\s+/);
+      for (const word of words) {
+        if (!word) continue;
+        if (word.length > maxChars) {
+          pushCurrent();
+          for (let i = 0; i < word.length; i += maxChars) {
+            chunks.push(word.slice(i, i + maxChars));
+          }
+          continue;
+        }
+        const candidate = current ? `${current} ${word}` : word;
+        if (candidate.length <= maxChars) {
+          current = candidate;
+        } else {
+          pushCurrent();
+          current = word;
+        }
+      }
+    }
+  }
+
+  pushCurrent();
+  return chunks;
+}
+
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  concurrency: number,
+  worker: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.max(1, Math.min(concurrency, items.length));
+
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      while (true) {
+        const current = nextIndex++;
+        if (current >= items.length) break;
+        results[current] = await worker(items[current], current);
+      }
+    })
+  );
+
+  return results;
 }
 
 interface ParsedWav {
@@ -487,55 +583,68 @@ STRICT RULES:
 5. Also pick the single best overall tone preset from: narration, conversational, cinematic, broadcast, intimate.
 6. Write a concise 1-sentence directing note in summary explaining your tag choices.`;
 
-  const callTagModel = async (model: string, useThinking: boolean) => {
-    return ai.models.generateContent({
-      model,
-      contents: cleanText,
-      config: {
-        ...(useThinking ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
-        systemInstruction,
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            taggedText: {
-              type: Type.STRING,
-              description: 'The exact user script with inline [tag] markers inserted.',
+  const callTagChunk = async (chunkText: string) => {
+    const callTagModel = async (model: string, useThinking: boolean) => {
+      return ai.models.generateContent({
+        model,
+        contents: chunkText,
+        config: {
+          ...(useThinking ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
+          systemInstruction,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              taggedText: {
+                type: Type.STRING,
+                description: 'The exact user script with inline [tag] markers inserted.',
+              },
+              recommendedTone: {
+                type: Type.STRING,
+                description: 'One of: narration, conversational, cinematic, broadcast, intimate',
+              },
+              summary: {
+                type: Type.STRING,
+                description: 'One-sentence directing rationale for the tags.',
+              },
             },
-            recommendedTone: {
-              type: Type.STRING,
-              description: 'One of: narration, conversational, cinematic, broadcast, intimate',
-            },
-            summary: {
-              type: Type.STRING,
-              description: 'One-sentence directing rationale for the tags.',
-            },
+            required: ['taggedText', 'recommendedTone', 'summary'],
           },
-          required: ['taggedText', 'recommendedTone', 'summary'],
         },
-      },
-    });
-  };
+      });
+    };
 
-  let response;
-  try {
-    response = await withRetry(() => callTagModel('gemini-4-hydrogen', true), 1);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (msg.includes('503') || msg.includes('UNAVAILABLE') || msg.includes('404')) {
-      response = await withRetry(() => callTagModel('gemini-3.1-flash-lite', false), 1);
-    } else {
-      throw err;
+    let response;
+    try {
+      response = await withRetry(() => callTagModel('gemini-4-hydrogen', true), 1);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (
+        msg.includes('503') ||
+        msg.includes('UNAVAILABLE') ||
+        msg.includes('404') ||
+        msg.includes('NOT_FOUND') ||
+        msg.includes('400')
+      ) {
+        response = await withRetry(() => callTagModel('gemini-2.5-flash', false), 1);
+      } else {
+        throw err;
+      }
     }
-  }
 
-  const parsed = JSON.parse((response.text ?? '{}').trim()) as {
-    taggedText?: string;
-    recommendedTone?: string;
-    summary?: string;
+    const parsed = JSON.parse((response.text ?? '{}').trim()) as {
+      taggedText?: string;
+      recommendedTone?: string;
+      summary?: string;
+    };
+
+    return {
+      taggedText: (parsed.taggedText || chunkText).trim(),
+      recommendedTone: parsed.recommendedTone,
+      summary: parsed.summary,
+    };
   };
 
-  const taggedText = (parsed.taggedText || cleanText).trim();
   const validTones: TonePreset[] = [
     'narration',
     'conversational',
@@ -543,8 +652,14 @@ STRICT RULES:
     'broadcast',
     'intimate',
   ];
-  const recommendedTone = validTones.includes(parsed.recommendedTone as TonePreset)
-    ? (parsed.recommendedTone as TonePreset)
+
+  const chunks = splitTextIntoChunks(cleanText, 2500);
+  const chunkResults = await mapWithConcurrency(chunks, 3, (chunk) => callTagChunk(chunk));
+
+  const taggedText = chunkResults.map((c) => c.taggedText).join('\n\n').trim() || cleanText;
+  const firstTone = chunkResults[0]?.recommendedTone;
+  const recommendedTone = validTones.includes(firstTone as TonePreset)
+    ? (firstTone as TonePreset)
     : 'narration';
 
   const matches = taggedText.match(/\[[a-zA-Z][a-zA-Z\s_-]{1,24}\]/g);
@@ -552,7 +667,7 @@ STRICT RULES:
     taggedText,
     recommendedTone,
     summary:
-      parsed.summary ||
+      chunkResults[0]?.summary ||
       `Added natural breathing beats and emotional delivery cues tailored for ${voice.name}.`,
     tagCount: matches ? matches.length : 0,
   };
@@ -600,11 +715,18 @@ function buildVoiceStyle(
 
 function formatApiError(err: unknown): { status: number; message: string } {
   const rawMsg = err instanceof Error ? err.message : String(err);
-  if (rawMsg.includes('PERMISSION_DENIED') || rawMsg.includes('API_KEY_INVALID') || rawMsg.includes('403')) {
+  if (
+    rawMsg.includes('UNAUTHENTICATED') ||
+    rawMsg.includes('API key not valid') ||
+    rawMsg.includes('API_KEY_INVALID') ||
+    rawMsg.includes('PERMISSION_DENIED') ||
+    rawMsg.includes('401') ||
+    rawMsg.includes('403')
+  ) {
     return {
       status: 403,
       message:
-        'Gemini API access could not be authorized. Please verify your API key in Settings > Secrets.',
+        'Gemini API key could not be authorized. Check GEMINI_API_KEY in your .env file (or AI Studio Secrets).',
     };
   }
   if (rawMsg.includes('RESOURCE_EXHAUSTED') || rawMsg.includes('429')) {
@@ -617,7 +739,7 @@ function formatApiError(err: unknown): { status: number; message: string } {
   if (rawMsg.includes('GEMINI_API_KEY is not configured')) {
     return {
       status: 500,
-      message: 'GEMINI_API_KEY is missing in the server environment.',
+      message: 'GEMINI_API_KEY is missing in your .env file or server environment.',
     };
   }
   return {
@@ -869,7 +991,7 @@ function resolveSafeAppOrigin(req: Request): string {
 async function startServer() {
   const app = express();
   app.set('trust proxy', true);
-  app.use(express.json({ limit: '2mb' }));
+  app.use(express.json({ limit: '25mb' }));
 
   app.get('/robots.txt', (req: Request, res: Response) => {
     const origin = resolveSafeAppOrigin(req);
@@ -994,8 +1116,15 @@ async function startServer() {
     res.json({ ok: true, ip });
   });
 
-  app.post('/api/auto-tag', requireFirebaseAuth, async (req: AuthenticatedRequest, res: Response) => {
+  app.post('/api/auto-tag', async (req: Request, res: Response) => {
     try {
+      const clientIp = extractClientIp(req);
+      if (bannedIps.has(clientIp)) {
+        res.status(403).json({
+          error: 'Access from this IP address has been restricted by the administrator.',
+        });
+        return;
+      }
       const body = req.body as {
         text?: string;
         intensity?: TagIntensity;
@@ -1004,10 +1133,6 @@ async function startServer() {
       const text = typeof body.text === 'string' ? body.text.trim() : '';
       if (!text) {
         res.status(400).json({ error: 'Please enter a script before auto-tagging.' });
-        return;
-      }
-      if (text.length > 4000) {
-        res.status(400).json({ error: 'Script must be 4,000 characters or fewer.' });
         return;
       }
 
@@ -1030,8 +1155,16 @@ async function startServer() {
     }
   });
 
-  app.post('/api/synthesize', requireFirebaseAuth, async (req: AuthenticatedRequest, res: Response) => {
+  app.post('/api/synthesize', async (req: Request, res: Response) => {
     try {
+      const clientIp = extractClientIp(req);
+      if (bannedIps.has(clientIp)) {
+        res.status(403).json({
+          error: 'Access from this IP address has been restricted by the administrator.',
+        });
+        return;
+      }
+
       const body = req.body as {
         text?: string;
         voiceId?: string;
@@ -1041,8 +1174,6 @@ async function startServer() {
         clarity?: number;
         autoTagFirst?: boolean;
         intensity?: TagIntensity;
-        accountPlan?: string;
-        creditsRemaining?: number;
       };
 
       const voice = getVoiceById(body.voiceId);
@@ -1050,31 +1181,6 @@ async function startServer() {
       if (!rawInput) {
         res.status(400).json({ error: `Please enter text for ${voice.name} to speak.` });
         return;
-      }
-      if (rawInput.length > 4000) {
-        res.status(400).json({ error: 'Script must be 4,000 characters or fewer.' });
-        return;
-      }
-
-      if (!req.isUnlimitedFree) {
-        const plan = body.accountPlan;
-        const credits =
-          typeof body.creditsRemaining === 'number' ? body.creditsRemaining : 0;
-        if (plan !== 'starter' && plan !== 'pro') {
-          res.status(402).json({
-            error:
-              'A Starter ($1/mo · 30k credits) or Pro ($11.99/mo · 90 credits) plan is required for this account.',
-          });
-          return;
-        }
-        const spokenChars = Math.max(1, stripExistingTags(rawInput).length);
-        const requiredCost = plan === 'pro' ? 1 : spokenChars;
-        if (credits < requiredCost) {
-          res.status(402).json({
-            error: `Insufficient credits (${credits} remaining, ${requiredCost} needed). Please renew or switch plans.`,
-          });
-          return;
-        }
       }
 
       const ai = getAiClient();
@@ -1112,20 +1218,18 @@ async function startServer() {
         return;
       }
 
-      // Synthesize each emotional block using the selected voice profile
-      const segmentBuffers = await Promise.all(
-        segments.map(async (seg) => {
-          const style = buildVoiceStyle(
-            voice,
-            tonePreset,
-            pacing,
-            expressiveness,
-            clarity,
-            seg.deliveryTag
-          );
-          return synthesizeWithVoice(seg.text, style, voice.prebuiltVoiceName);
-        })
-      );
+      // Synthesize each emotional block in bounded concurrency for unlimited script length
+      const segmentBuffers = await mapWithConcurrency(segments, 4, async (seg) => {
+        const style = buildVoiceStyle(
+          voice,
+          tonePreset,
+          pacing,
+          expressiveness,
+          clarity,
+          seg.deliveryTag
+        );
+        return synthesizeWithVoice(seg.text, style, voice.prebuiltVoiceName);
+      });
 
       let finalWavBuffer: Buffer;
       let sampleRate = 24000;

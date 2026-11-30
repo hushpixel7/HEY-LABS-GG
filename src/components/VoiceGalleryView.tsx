@@ -83,48 +83,46 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
 
   return (
     <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Header + Active Studio Voice Banner */}
       <div className="gothic-surface rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="space-y-1.5 max-w-2xl">
-          <div className="text-xs text-[#9b91a8] flex flex-wrap items-center gap-2">
+          <div className="text-xs text-zinc-400 flex flex-wrap items-center gap-2">
             <span>HEY LABS Voice Gallery</span>
             <span aria-hidden="true">·</span>
-            <span className="tabular-nums text-[#e5c37a]">27 Studio Voices</span>
+            <span className="tabular-nums text-[#e5c37a]">27 Open-Source Studio Voices</span>
             <span aria-hidden="true">·</span>
             <span>Instant Demo Audition</span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#f3ede2]">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#f4f1ea]">
             Voice Gallery
           </h1>
-          <p className="text-sm text-[#b0a6be] leading-relaxed">
-            Audition all 27 creator, narrator, specialist, and iconic character voices with pre-directed demos—no custom script synthesis required.
+          <p className="text-sm text-zinc-400 leading-relaxed">
+            Audition Adam and all 27 creator, narrator, specialist, and iconic character voices with pre-directed demos—completely free to test and use in Speech Studio.
           </p>
         </div>
 
-        <div className="flex items-center gap-3.5 pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-[#2b2235] shrink-0">
+        <div className="flex items-center gap-3.5 pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-white/[0.08] shrink-0">
           <VoiceAvatar voice={activeVoice} sizeClass="w-14 h-14" roundedClass="rounded-xl" />
           <div className="min-w-0">
-            <div className="text-[11px] font-medium text-[#9b91a8]">Active Studio Voice</div>
-            <div className="font-display text-base font-bold text-[#f3ede2] truncate">
+            <div className="text-[11px] font-medium text-zinc-400">Active Studio Voice</div>
+            <div className="font-display text-base font-bold text-[#f4f1ea] truncate">
               {activeVoice.name}
             </div>
-            <div className="text-xs text-[#9b91a8] truncate">
+            <div className="text-xs text-zinc-400 truncate">
               {activeVoice.accent} · {activeVoice.register}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Search & Category Filter Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-[#7c718a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search 27 voices by name, character, accent, or register..."
-            className="w-full pl-9 pr-3 py-2 text-sm text-[#f3ede2] placeholder:text-[#665c73] gothic-inset rounded-lg focus:outline-none focus:border-[#c9a25e] transition-colors"
+            className="w-full pl-9 pr-3 py-2 text-sm text-[#f4f1ea] placeholder:text-zinc-500 gothic-inset rounded-lg focus:outline-none focus:border-[#e5c37a] transition-colors"
           />
         </div>
 
@@ -138,8 +136,8 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                 onClick={() => setCategoryFilter(cat.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#211a2b] text-[#f3ede2] border border-[#3e314d]'
-                    : 'text-[#9b91a8] hover:text-[#f3ede2]'
+                    ? 'bg-[#1e1e24] text-[#f4f1ea] border border-white/15'
+                    : 'text-zinc-400 hover:text-[#f4f1ea]'
                 }`}
               >
                 {cat.label}
@@ -158,10 +156,9 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
         </div>
       )}
 
-      {/* Voice Gallery Grid by Category */}
       {visibleSections.length === 0 ? (
         <div className="gothic-surface rounded-xl p-12 text-center">
-          <p className="text-sm text-[#b0a6be]">No voices matched &ldquo;{query}&rdquo;.</p>
+          <p className="text-sm text-zinc-400">No voices matched &ldquo;{query}&rdquo;.</p>
           <button
             type="button"
             onClick={() => {
@@ -177,11 +174,11 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
         <div className="space-y-10">
           {visibleSections.map((section) => (
             <div key={section.category} className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-[#2b2235] pb-2.5">
-                <h2 className="font-display text-lg font-semibold text-[#f3ede2]">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b border-white/[0.08] pb-2.5">
+                <h2 className="font-display text-lg font-semibold text-[#f4f1ea]">
                   {section.title}
                 </h2>
-                <span className="text-xs text-[#9b91a8] tabular-nums">
+                <span className="text-xs text-zinc-400 tabular-nums">
                   {section.items.length} {section.items.length === 1 ? 'voice' : 'voices'}
                 </span>
               </div>
@@ -196,7 +193,7 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                     <article
                       key={voice.id}
                       className={`gothic-card-3d rounded-xl p-5 flex flex-col justify-between gap-4 ${
-                        isSelected ? 'border-[#c9a25e]' : ''
+                        isSelected ? 'border-[#e5c37a]/55' : ''
                       }`}
                     >
                       <div className="space-y-3">
@@ -207,10 +204,10 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                             roundedClass="rounded-xl"
                           />
                           <div className="min-w-0 flex-1">
-                            <h3 className="font-display text-base font-bold text-[#f3ede2] truncate">
+                            <h3 className="font-display text-base font-bold text-[#f4f1ea] truncate">
                               {voice.name}
                             </h3>
-                            <div className="mt-0.5 text-xs text-[#9b91a8] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                            <div className="mt-0.5 text-xs text-zinc-400 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                               <span>{voice.accent}</span>
                               <span aria-hidden="true">·</span>
                               <span>{voice.register}</span>
@@ -218,7 +215,7 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                                 <>
                                   <span aria-hidden="true">·</span>
                                   <span className="font-medium text-[#e5c37a]">
-                                    Iconic Marketplace
+                                    Iconic Preset
                                   </span>
                                 </>
                               )}
@@ -226,16 +223,16 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                           </div>
                         </div>
 
-                        <p className="text-sm text-[#cfc5da] leading-relaxed">
+                        <p className="text-sm text-zinc-300 leading-relaxed">
                           {voice.summary}
                         </p>
 
-                        <p className="font-mono text-xs text-[#8a7f99] leading-relaxed line-clamp-2">
+                        <p className="font-mono text-xs text-zinc-500 leading-relaxed line-clamp-2">
                           {voice.sampleLine}
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#261f30] flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
                         <button
                           type="button"
                           disabled={loadingDemoVoiceId !== null && !isLoadingDemo}
@@ -243,7 +240,7 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                           className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                             isPlayingDemo
                               ? 'gothic-crimson-btn'
-                              : 'bg-[#211a2b] hover:bg-[#2c2338] border border-[#3e314d] text-[#f3ede2] disabled:opacity-50'
+                              : 'bg-[#1a1a20] hover:bg-[#23232b] border border-white/12 text-[#f4f1ea] disabled:opacity-50'
                           }`}
                         >
                           {isLoadingDemo ? (
@@ -269,8 +266,8 @@ export const VoiceGalleryView: React.FC<VoiceGalleryViewProps> = ({
                           onClick={() => onSelectVoiceForStudio(voice)}
                           className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                             isSelected
-                              ? 'bg-[#2b2217] text-[#e5c37a] border border-[#c9a25e]/70'
-                              : 'bg-[#120e18] text-[#b0a6be] hover:text-[#f3ede2] border border-[#2f253b] hover:border-[#4b3957]'
+                              ? 'bg-[#262015] text-[#e5c37a] border border-[#e5c37a]/55'
+                              : 'bg-[#111115] text-zinc-300 hover:text-[#f4f1ea] border border-white/10 hover:border-white/25'
                           }`}
                         >
                           {isSelected && <Check className="w-3.5 h-3.5" />}

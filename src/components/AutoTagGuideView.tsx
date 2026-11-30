@@ -25,13 +25,13 @@ export const AutoTagGuideView: React.FC<AutoTagGuideViewProps> = ({
 
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#2b2235]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#f3ede2]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f1ea]">
             Expressive Auto-Tag Guide
           </h1>
-          <p className="mt-1 text-sm text-[#9b91a8] max-w-2xl">
-            HEY LABS voices read inline direction markers to shift vocal delivery, breathe naturally, or add quiet tension without changing a single word of your script.
+          <p className="mt-1 text-sm text-zinc-400 max-w-2xl">
+            Adam and every HEY LABS voice read inline direction markers to shift vocal delivery, breathe naturally, or add quiet tension without changing a single word of your script.
           </p>
         </div>
 
@@ -43,8 +43,8 @@ export const AutoTagGuideView: React.FC<AutoTagGuideViewProps> = ({
               onClick={() => setCategory(cat.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 category === cat.id
-                  ? 'bg-[#211a2b] text-[#f3ede2] border border-[#3e314d]'
-                  : 'text-[#9b91a8] hover:text-[#f3ede2]'
+                  ? 'bg-[#1e1e24] text-[#f4f1ea] border border-white/15'
+                  : 'text-zinc-400 hover:text-[#f4f1ea]'
               }`}
             >
               {cat.label}
@@ -53,29 +53,29 @@ export const AutoTagGuideView: React.FC<AutoTagGuideViewProps> = ({
         </div>
       </div>
 
-      <div className="mt-6 gothic-surface rounded-xl divide-y divide-[#241d2e]">
+      <div className="mt-6 gothic-surface rounded-xl divide-y divide-white/[0.06]">
         {visibleTags.map((tag) => (
           <div
             key={tag.tag}
-            className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#14101b] transition-colors"
+            className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#141419] transition-colors"
           >
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-3">
-                <code className="font-mono text-sm font-medium text-[#e5c37a] bg-[#211a14] border border-[#c9a25e]/45 px-2 py-0.5 rounded">
+                <code className="font-mono text-sm font-medium text-[#e5c37a] bg-[#211b12] border border-[#e5c37a]/35 px-2 py-0.5 rounded">
                   {tag.tag}
                 </code>
-                <span className="text-sm font-semibold text-[#f3ede2]">
+                <span className="text-sm font-semibold text-[#f4f1ea]">
                   {tag.label}
                 </span>
-                <span aria-hidden="true" className="text-[#4a3c59]">
+                <span aria-hidden="true" className="text-zinc-600">
                   ·
                 </span>
-                <span className="text-xs text-[#9b91a8] capitalize">
+                <span className="text-xs text-zinc-400 capitalize">
                   {tag.category}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-[#cfc5da]">{tag.description}</p>
-              <p className="mt-1.5 font-mono text-xs text-[#9b91a8] gothic-inset rounded px-2.5 py-1.5 inline-block max-w-full overflow-x-auto">
+              <p className="mt-2 text-sm text-zinc-300">{tag.description}</p>
+              <p className="mt-1.5 font-mono text-xs text-zinc-400 gothic-inset rounded px-2.5 py-1.5 inline-block max-w-full overflow-x-auto">
                 {tag.example}
               </p>
             </div>
@@ -83,7 +83,7 @@ export const AutoTagGuideView: React.FC<AutoTagGuideViewProps> = ({
             <button
               type="button"
               onClick={() => onTryTagExample(tag.example)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#f3ede2] bg-[#16121d] border border-[#32273e] hover:border-[#c9a25e]/70 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-center"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#f4f1ea] bg-[#141418] border border-white/12 hover:border-[#e5c37a]/60 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-center"
             >
               <span>Load in Studio</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#e5c37a]" />

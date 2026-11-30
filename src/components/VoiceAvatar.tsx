@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { getVoiceById, type VoiceDefinition } from '../lib/voices';
 
-const ADAM_PORTRAIT_PATH = '/src/assets/images/adam_voice_portrait_1795943902831.jpg';
+import adamPortraitImg from '../assets/images/adam_voice_portrait_1795943902831.jpg';
 
 interface PortraitSpec {
   bgFrom: string;
@@ -339,10 +339,10 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
   if (resolvedVoice.id === 'adam' && !adamImgFailed) {
     return (
       <div
-        className={`${sizeClass} ${roundedClass} overflow-hidden border border-[#3e314d] bg-[#16121d] shadow-[0_6px_16px_rgba(0,0,0,0.55)] shrink-0 ${className}`}
+        className={`${sizeClass} ${roundedClass} overflow-hidden border border-white/15 bg-[#121216] shadow-[0_6px_16px_rgba(0,0,0,0.5)] shrink-0 ${className}`}
       >
         <img
-          src={ADAM_PORTRAIT_PATH}
+          src={adamPortraitImg}
           alt={`${resolvedVoice.name} studio portrait`}
           referrerPolicy="no-referrer"
           onError={() => setAdamImgFailed(true)}
@@ -356,7 +356,7 @@ export const VoiceAvatar: React.FC<VoiceAvatarProps> = ({
 
   return (
     <div
-      className={`${sizeClass} ${roundedClass} overflow-hidden border border-[#3e314d] bg-[#16121d] shadow-[0_6px_16px_rgba(0,0,0,0.55)] shrink-0 select-none ${className}`}
+      className={`${sizeClass} ${roundedClass} overflow-hidden border border-white/12 bg-[#121216] shadow-[0_6px_16px_rgba(0,0,0,0.5)] shrink-0 select-none ${className}`}
       aria-label={`${resolvedVoice.name} portrait`}
     >
       <svg

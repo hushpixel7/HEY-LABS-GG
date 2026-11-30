@@ -157,7 +157,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
       const barH = Math.max(4, peaks[i] * (height - 8));
       const y = (height - barH) / 2;
       const barRatio = i / count;
-      ctx.fillStyle = barRatio <= progress ? '#e5c37a' : '#352a42';
+      ctx.fillStyle = barRatio <= progress ? '#e5c37a' : '#2c2c35';
       ctx.beginPath();
       ctx.roundRect(x, y, barWidth, barH, 1.5);
       ctx.fill();
@@ -228,7 +228,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
   return (
     <aside
       aria-label="Audio playback transport"
-      className="fixed bottom-0 inset-x-0 z-40 bg-[#0d0a12]/95 backdrop-blur-md border-t border-[#2c2336] shadow-[0_-12px_32px_rgba(0,0,0,0.65)]"
+      className="fixed bottom-0 inset-x-0 z-40 bg-[#0b0b0f]/95 backdrop-blur-md border-t border-white/[0.08] shadow-[0_-12px_32px_rgba(0,0,0,0.65)]"
     >
       <audio
         ref={audioRef}
@@ -251,7 +251,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             type="button"
             onClick={() => skip(-5)}
             aria-label="Rewind 5 seconds"
-            className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-md text-[#9b91a8] hover:text-[#f3ede2] hover:bg-[#1e1827] transition-colors"
+            className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-md text-zinc-400 hover:text-[#f4f1ea] hover:bg-white/[0.06] transition-colors"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -273,7 +273,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             type="button"
             onClick={() => skip(5)}
             aria-label="Forward 5 seconds"
-            className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-md text-[#9b91a8] hover:text-[#f3ede2] hover:bg-[#1e1827] transition-colors"
+            className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-md text-zinc-400 hover:text-[#f4f1ea] hover:bg-white/[0.06] transition-colors"
           >
             <RotateCw className="w-4 h-4" />
           </button>
@@ -285,16 +285,16 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
               roundedClass="rounded-md"
             />
             <div className="flex flex-col min-w-0">
-              <span className="text-xs font-medium text-[#f3ede2] truncate">
+              <span className="text-xs font-medium text-[#f4f1ea] truncate">
                 {take.voiceName || 'Adam'} · {take.tonePreset}
               </span>
-              <span className="text-xs text-[#9b91a8] truncate">{previewSnippet}</span>
+              <span className="text-xs text-zinc-400 truncate">{previewSnippet}</span>
             </div>
           </div>
         </div>
 
         <div className="flex-1 flex items-center gap-3 min-w-0">
-          <span className="text-xs font-mono tabular-nums text-[#9b91a8] shrink-0 w-10 text-right">
+          <span className="text-xs font-mono tabular-nums text-zinc-400 shrink-0 w-10 text-right">
             {formatTime(currentTime)}
           </span>
           <canvas
@@ -303,7 +303,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             title="Click anywhere on waveform to seek"
             className="flex-1 h-10 cursor-pointer rounded"
           />
-          <span className="text-xs font-mono tabular-nums text-[#9b91a8] shrink-0 w-10">
+          <span className="text-xs font-mono tabular-nums text-zinc-400 shrink-0 w-10">
             {formatTime(duration || take.durationSeconds)}
           </span>
         </div>
@@ -313,9 +313,9 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             type="button"
             onClick={cycleSpeed}
             title="Change playback speed"
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-mono tabular-nums font-medium text-[#e5ddd0] bg-[#181320] border border-[#342a40] hover:border-[#c9a25e] rounded-md transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-mono tabular-nums font-medium text-zinc-200 bg-[#141418] border border-white/12 hover:border-[#e5c37a]/60 rounded-md transition-colors whitespace-nowrap shrink-0"
           >
-            <Volume2 className="w-3.5 h-3.5 text-[#c9a25e]" />
+            <Volume2 className="w-3.5 h-3.5 text-[#e5c37a]" />
             {playbackRate}x
           </button>
 
@@ -323,7 +323,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             type="button"
             onClick={handleDownload}
             aria-label="Download audio file"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#f3ede2] bg-[#181320] border border-[#3a2f47] hover:border-[#c9a25e] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[#f4f1ea] bg-[#141418] border border-white/15 hover:border-[#e5c37a]/60 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5 text-[#e5c37a]" />
             <span>Download</span>
@@ -333,7 +333,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close player"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#8a7f99] hover:text-[#f3ede2] hover:bg-[#1e1827] transition-colors"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-md text-zinc-500 hover:text-[#f4f1ea] hover:bg-white/[0.06] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

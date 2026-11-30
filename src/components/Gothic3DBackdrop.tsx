@@ -105,31 +105,31 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle atmospheric gothic cathedral glow
+      // Subtle obsidian studio ambient glow
       const bgGlow = ctx.createRadialGradient(
         w * 0.5,
-        h * 0.28,
+        h * 0.22,
         20,
         w * 0.5,
-        h * 0.4,
+        h * 0.38,
         Math.max(w, h) * 0.72
       );
-      bgGlow.addColorStop(0, activeRef.current ? 'rgba(153, 27, 27, 0.16)' : 'rgba(127, 29, 29, 0.09)');
-      bgGlow.addColorStop(0.45, 'rgba(32, 22, 46, 0.18)');
-      bgGlow.addColorStop(1, 'rgba(7, 6, 9, 0)');
+      bgGlow.addColorStop(0, activeRef.current ? 'rgba(220, 38, 38, 0.14)' : 'rgba(229, 195, 122, 0.06)');
+      bgGlow.addColorStop(0.45, 'rgba(24, 24, 30, 0.24)');
+      bgGlow.addColorStop(1, 'rgba(9, 9, 12, 0)');
       ctx.fillStyle = bgGlow;
       ctx.fillRect(0, 0, w, h);
 
-      const cx = w * 0.5 + pointerRef.current.x * 18;
-      const cy = h * 0.44 + pointerRef.current.y * 12;
+      const cx = w * 0.5 + pointerRef.current.x * 16;
+      const cy = h * 0.42 + pointerRef.current.y * 10;
       const fov = Math.min(w, h) * 0.85;
 
-      // 3D Gothic pointed cathedral arches receding in depth
+      // Architectural 3D pointed arches receding in depth
       const archCount = 5;
       for (let i = 0; i < archCount; i++) {
         const z = 1.4 + i * 1.5;
-        const alpha = Math.max(0.04, 0.22 - i * 0.036);
-        ctx.strokeStyle = `rgba(186, 152, 92, ${alpha})`;
+        const alpha = Math.max(0.03, 0.14 - i * 0.024);
+        ctx.strokeStyle = `rgba(229, 195, 122, ${alpha})`;
         ctx.lineWidth = 1;
 
         const archHalfW = 2.6;
@@ -139,14 +139,12 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
         const steps = 12;
 
         ctx.beginPath();
-        // Left pillar up to spring line
         const pBL = projectPoint({ x: -archHalfW, y: baseBottom, z }, cx, cy, fov, 4.2);
         const pSL = projectPoint({ x: -archHalfW, y: springY, z }, cx, cy, fov, 4.2);
         if (pBL && pSL) {
           ctx.moveTo(pBL.x, pBL.y);
           ctx.lineTo(pSL.x, pSL.y);
         }
-        // Left gothic lancet curve to apex
         for (let s = 1; s <= steps; s++) {
           const t = s / steps;
           const x = -archHalfW * Math.pow(1 - t, 1.35);
@@ -154,7 +152,6 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
           const pt = projectPoint({ x, y, z }, cx, cy, fov, 4.2);
           if (pt) ctx.lineTo(pt.x, pt.y);
         }
-        // Right gothic lancet curve down to spring line
         for (let s = 1; s <= steps; s++) {
           const t = s / steps;
           const x = archHalfW * Math.pow(t, 1.35);
@@ -167,7 +164,7 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
         ctx.stroke();
       }
 
-      // Rotating 3D Gothic Obsidian Sound Monolith
+      // Rotating 3D Obsidian Sound Monolith
       const rx = 0.28 + pointerRef.current.y * 0.14;
       const ry = angle + pointerRef.current.x * 0.25;
       const transformed = spireVerts.map((v) => rotatePoint(v, rx, ry));
@@ -175,8 +172,8 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
 
       ctx.lineWidth = 1.25;
       ctx.strokeStyle = activeRef.current
-        ? 'rgba(220, 38, 38, 0.36)'
-        : 'rgba(212, 175, 55, 0.2)';
+        ? 'rgba(239, 68, 68, 0.34)'
+        : 'rgba(229, 195, 122, 0.16)';
 
       for (const [a, b] of spireEdges) {
         const pa = projected[a];
@@ -192,8 +189,8 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
       const ringSegments = 36;
       ctx.beginPath();
       ctx.strokeStyle = activeRef.current
-        ? 'rgba(239, 68, 68, 0.26)'
-        : 'rgba(161, 140, 191, 0.15)';
+        ? 'rgba(239, 68, 68, 0.24)'
+        : 'rgba(244, 241, 234, 0.1)';
       ctx.lineWidth = 1;
       for (let s = 0; s <= ringSegments; s++) {
         const theta = (s / ringSegments) * Math.PI * 2;
@@ -211,7 +208,7 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
       ctx.stroke();
 
       if (!prefersReduced) {
-        angle += activeRef.current ? 0.011 : 0.0038;
+        angle += activeRef.current ? 0.011 : 0.0035;
         rafId = window.requestAnimationFrame(drawFrame);
       }
     };
@@ -229,7 +226,7 @@ export const Gothic3DBackdrop: React.FC<Gothic3DBackdropProps> = ({ active = fal
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-90"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-80"
     />
   );
 };

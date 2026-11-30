@@ -53,39 +53,37 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
       className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
     >
       <div className="gothic-surface rounded-xl w-full max-w-4xl max-h-[86vh] flex flex-col overflow-hidden">
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-[#2b2235] bg-[#100d15] flex items-center justify-between gap-4">
+        <div className="px-5 py-4 border-b border-white/[0.08] bg-[#0f0f13] flex items-center justify-between gap-4">
           <div>
             <h2
               id="voice-picker-title"
-              className="font-display text-lg font-semibold text-[#f3ede2]"
+              className="font-display text-lg font-semibold text-[#f4f1ea]"
             >
               Switch Voice
             </h2>
-            <p className="text-xs text-[#9b91a8] mt-0.5">
-              27 voices across Creator, Narrator, and Character &amp; Iconic categories · Listen to Demo or activate in studio
+            <p className="text-xs text-zinc-400 mt-0.5">
+              27 free voices across Creator, Narrator, and Character &amp; Iconic categories · Listen to Demo or activate in studio
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close voice picker"
-            className="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#9b91a8] hover:text-[#f3ede2] hover:bg-[#221b2b] transition-colors"
+            className="inline-flex items-center justify-center w-8 h-8 rounded-md text-zinc-400 hover:text-[#f4f1ea] hover:bg-white/[0.06] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Search & Category Tabs */}
-        <div className="px-5 py-3.5 border-b border-[#261f30] bg-[#0d0a12] space-y-3">
+        <div className="px-5 py-3.5 border-b border-white/[0.06] bg-[#0b0b0e] space-y-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#7c718a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search voices by name, accent, or style (e.g. Adam, British, Iconic)..."
-              className="w-full pl-9 pr-3 py-2 text-sm text-[#f3ede2] placeholder:text-[#665c73] gothic-inset rounded-lg focus:outline-none focus:border-[#c9a25e] transition-colors"
+              className="w-full pl-9 pr-3 py-2 text-sm text-[#f4f1ea] placeholder:text-zinc-500 gothic-inset rounded-lg focus:outline-none focus:border-[#e5c37a] transition-colors"
             />
           </div>
 
@@ -99,8 +97,8 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
                   onClick={() => setCategoryFilter(cat.id)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#211a2b] text-[#f3ede2] border border-[#3e314d]'
-                      : 'text-[#9b91a8] hover:text-[#f3ede2]'
+                      ? 'bg-[#1e1e24] text-[#f4f1ea] border border-white/15'
+                      : 'text-zinc-400 hover:text-[#f4f1ea]'
                   }`}
                 >
                   {cat.label}
@@ -110,11 +108,10 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
           </div>
         </div>
 
-        {/* Voice List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-[#231c2c]">
+        <div className="flex-1 overflow-y-auto divide-y divide-white/[0.06]">
           {filteredVoices.length === 0 ? (
             <div className="py-12 px-6 text-center">
-              <p className="text-sm text-[#9b91a8]">No voices matched your search.</p>
+              <p className="text-sm text-zinc-400">No voices matched your search.</p>
               <button
                 type="button"
                 onClick={() => {
@@ -135,7 +132,7 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
                 <div
                   key={voice.id}
                   className={`px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
-                    isSelected ? 'bg-[#191422]' : 'hover:bg-[#14101b]'
+                    isSelected ? 'bg-[#16161c]' : 'hover:bg-[#131318]'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0 flex-1">
@@ -147,33 +144,33 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="text-sm font-semibold text-[#f3ede2]">
+                        <span className="text-sm font-semibold text-[#f4f1ea]">
                           {voice.name}
                         </span>
-                        <span aria-hidden="true" className="text-[#4a3c59] text-xs">
+                        <span aria-hidden="true" className="text-zinc-600 text-xs">
                           ·
                         </span>
-                        <span className="text-xs text-[#9b91a8]">
+                        <span className="text-xs text-zinc-400">
                           {voice.categoryLabel}
                         </span>
-                        <span aria-hidden="true" className="text-[#4a3c59] text-xs">
+                        <span aria-hidden="true" className="text-zinc-600 text-xs">
                           ·
                         </span>
-                        <span className="text-xs text-[#9b91a8]">
+                        <span className="text-xs text-zinc-400">
                           {voice.accent} · {voice.register}
                         </span>
                         {voice.isLicensedIconic && (
                           <>
-                            <span aria-hidden="true" className="text-[#4a3c59] text-xs">
+                            <span aria-hidden="true" className="text-zinc-600 text-xs">
                               ·
                             </span>
                             <span className="text-xs font-medium text-[#e5c37a]">
-                              Licensed Iconic
+                              Iconic Preset
                             </span>
                           </>
                         )}
                       </div>
-                      <p className="text-xs text-[#b0a6be] mt-0.5 truncate">
+                      <p className="text-xs text-zinc-400 mt-0.5 truncate">
                         {voice.summary}
                       </p>
                     </div>
@@ -187,7 +184,7 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                         isPlayingDemo
                           ? 'gothic-crimson-btn'
-                          : 'text-[#cfc5da] hover:text-[#f3ede2] bg-[#16121d] border border-[#32273e] hover:border-[#4b3957] disabled:opacity-50'
+                          : 'text-zinc-300 hover:text-[#f4f1ea] bg-[#141418] border border-white/12 hover:border-white/25 disabled:opacity-50'
                       }`}
                     >
                       {isLoadingDemo ? (
@@ -216,8 +213,8 @@ export const VoicePickerModal: React.FC<VoicePickerModalProps> = ({
                       }}
                       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                         isSelected
-                          ? 'bg-[#2b2217] text-[#e5c37a] border border-[#c9a25e]/70'
-                          : 'bg-[#211a2b] hover:bg-[#2c2338] text-[#f3ede2] border border-[#3e314d]'
+                          ? 'bg-[#262015] text-[#e5c37a] border border-[#e5c37a]/55'
+                          : 'bg-[#1c1c22] hover:bg-[#25252d] text-[#f4f1ea] border border-white/15'
                       }`}
                     >
                       {isSelected && <Check className="w-3.5 h-3.5" />}

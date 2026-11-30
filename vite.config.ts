@@ -24,9 +24,9 @@ export default defineConfig(() => {
           name: 'HEY LABS — Expressive AI Voice Studio',
           short_name: 'HEY LABS',
           description:
-            'Expressive AI voice studio featuring 27 studio voices, automatic script tagging, Voice Gallery demos, and WAV export.',
-          theme_color: '#09090b',
-          background_color: '#fafafa',
+            'Free, open-source AI voice studio featuring Adam and 27 studio voices, automatic script tagging, Voice Gallery demos, and WAV export.',
+          theme_color: '#09090c',
+          background_color: '#09090c',
           display: 'standalone',
           start_url: '/',
           scope: '/',

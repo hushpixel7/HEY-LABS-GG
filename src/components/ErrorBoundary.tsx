@@ -29,15 +29,15 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#070609] flex items-center justify-center p-6 text-[#ede9e3]">
-          <div className="max-w-md w-full gothic-card-3d rounded-xl p-6">
+        <div className="min-h-screen bg-[#09090c] flex items-center justify-center p-6 text-[#f4f1ea]">
+          <div className="max-w-md w-full gothic-surface rounded-xl p-6">
             <div className="flex items-center gap-2.5 text-[#f87171]">
               <AlertCircle className="w-5 h-5 shrink-0" />
-              <h2 className="font-display text-lg font-semibold text-[#f3ede2]">
+              <h2 className="font-display text-lg font-semibold text-[#f4f1ea]">
                 Something went wrong
               </h2>
             </div>
-            <p className="mt-2 text-sm text-[#9b91a8] leading-relaxed">
+            <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
               {this.state.message}
             </p>
             <button

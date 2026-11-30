@@ -73,13 +73,13 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
 
   return (
     <section className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#2b2235]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/[0.08]">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#f3ede2]">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#f4f1ea]">
             Take History
           </h1>
-          <p className="mt-1 text-sm text-[#9b91a8]">
-            Every speech generation is stored locally in your browser for unlimited replay and WAV export.
+          <p className="mt-1 text-sm text-zinc-400">
+            Every speech generation is stored locally in your browser for unlimited free replay and WAV export.
           </p>
         </div>
         {takes.length > 0 && (
@@ -99,7 +99,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmClear(false)}
-                  className="px-3 py-1.5 text-xs font-medium text-[#cfc5da] hover:text-[#f3ede2] bg-[#1a1522] border border-[#32273e] rounded-lg transition-colors whitespace-nowrap"
+                  className="px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-[#f4f1ea] bg-[#16161b] border border-white/12 rounded-lg transition-colors whitespace-nowrap"
                 >
                   Cancel
                 </button>
@@ -108,7 +108,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmClear(true)}
-                className="px-3 py-1.5 text-xs font-medium text-[#9b91a8] hover:text-[#fca5a5] bg-[#14101b] border border-[#2f253b] hover:border-[#7f1d1d] rounded-lg transition-colors whitespace-nowrap"
+                className="px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-[#fca5a5] bg-[#121216] border border-white/10 hover:border-[#7f1d1d] rounded-lg transition-colors whitespace-nowrap"
               >
                 Clear History
               </button>
@@ -117,17 +117,16 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
         )}
       </div>
 
-      {/* Filter & Search Bar */}
       {takes.length > 0 && (
         <div className="py-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#7c718a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search script lines or tags..."
-              className="w-full pl-9 pr-3 py-2 text-sm text-[#f3ede2] placeholder:text-[#665c73] gothic-inset rounded-lg focus:outline-none focus:border-[#c9a25e] transition-colors"
+              className="w-full pl-9 pr-3 py-2 text-sm text-[#f4f1ea] placeholder:text-zinc-500 gothic-inset rounded-lg focus:outline-none focus:border-[#e5c37a] transition-colors"
             />
           </div>
 
@@ -137,8 +136,8 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
               onClick={() => setToneFilter('all')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 toneFilter === 'all'
-                  ? 'bg-[#211a2b] text-[#f3ede2] border border-[#3e314d]'
-                  : 'text-[#9b91a8] hover:text-[#f3ede2]'
+                  ? 'bg-[#1e1e24] text-[#f4f1ea] border border-white/15'
+                  : 'text-zinc-400 hover:text-[#f4f1ea]'
               }`}
             >
               All Takes
@@ -150,8 +149,8 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                 onClick={() => setToneFilter(preset.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 capitalize ${
                   toneFilter === preset.id
-                    ? 'bg-[#211a2b] text-[#f3ede2] border border-[#3e314d]'
-                    : 'text-[#9b91a8] hover:text-[#f3ede2]'
+                    ? 'bg-[#1e1e24] text-[#f4f1ea] border border-white/15'
+                    : 'text-zinc-400 hover:text-[#f4f1ea]'
                 }`}
               >
                 {preset.id}
@@ -161,14 +160,13 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
         </div>
       )}
 
-      {/* Empty State */}
       {takes.length === 0 ? (
         <div className="mt-10 gothic-surface rounded-xl p-12 text-center">
-          <h2 className="font-display text-lg font-semibold text-[#f3ede2]">
+          <h2 className="font-display text-lg font-semibold text-[#f4f1ea]">
             No generated takes yet
           </h2>
-          <p className="mt-1.5 text-sm text-[#9b91a8] max-w-md mx-auto">
-            Write a script or run Auto-Tag in Speech Studio to hear any studio voice deliver your lines and save takes here automatically.
+          <p className="mt-1.5 text-sm text-zinc-400 max-w-md mx-auto">
+            Write a script or run Auto-Text in Speech Studio to hear Adam or any studio voice deliver your lines and save takes here automatically.
           </p>
           <button
             type="button"
@@ -180,7 +178,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
         </div>
       ) : filtered.length === 0 ? (
         <div className="mt-6 gothic-surface rounded-xl p-10 text-center">
-          <p className="text-sm text-[#9b91a8]">No takes match your current search or filter.</p>
+          <p className="text-sm text-zinc-400">No takes match your current search or filter.</p>
           <button
             type="button"
             onClick={() => {
@@ -193,7 +191,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
           </button>
         </div>
       ) : (
-        <div className="gothic-surface rounded-xl divide-y divide-[#241d2e]">
+        <div className="gothic-surface rounded-xl divide-y divide-white/[0.06]">
           {filtered.map((take) => {
             const isActive = activeTakeId === take.id;
             const plain = stripAudioTags(take.taggedText);
@@ -201,7 +199,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
               <div
                 key={take.id}
                 className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors ${
-                  isActive ? 'bg-[#191422]' : 'hover:bg-[#14101b]'
+                  isActive ? 'bg-[#16161c]' : 'hover:bg-[#131318]'
                 }`}
               >
                 <div className="flex items-start gap-3.5 min-w-0 flex-1">
@@ -212,19 +210,19 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                     className={`mt-0.5 inline-flex items-center justify-center w-9 h-9 rounded-full shrink-0 transition-colors ${
                       isActive
                         ? 'gothic-crimson-btn'
-                        : 'bg-[#211a2b] hover:bg-[#2c2338] border border-[#3e314d] text-[#f3ede2]'
+                        : 'bg-[#1c1c22] hover:bg-[#25252d] border border-white/15 text-[#f4f1ea]'
                     }`}
                   >
                     <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </button>
 
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#8a7f99]">
-                      <span className="font-semibold text-[#f3ede2]">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-400">
+                      <span className="font-semibold text-[#f4f1ea]">
                         {take.voiceName || 'Adam'}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-medium text-[#cfc5da] capitalize">
+                      <span className="font-medium text-zinc-300 capitalize">
                         {take.tonePreset}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -243,11 +241,11 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                       <span className="tabular-nums">{formatDateTime(take.createdAt)}</span>
                     </div>
 
-                    <p className="mt-1.5 text-sm text-[#ede9e3] leading-relaxed line-clamp-2">
+                    <p className="mt-1.5 text-sm text-[#f4f1ea] leading-relaxed line-clamp-2">
                       {plain}
                     </p>
                     {take.taggedText !== plain && (
-                      <p className="mt-1 font-mono text-xs text-[#8a7f99] truncate">
+                      <p className="mt-1 font-mono text-xs text-zinc-500 truncate">
                         {take.taggedText}
                       </p>
                     )}
@@ -258,7 +256,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onLoadIntoEditor(take)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#cfc5da] hover:text-[#f3ede2] bg-[#16121d] border border-[#32273e] hover:border-[#4b3957] rounded-lg transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:text-[#f4f1ea] bg-[#141418] border border-white/12 hover:border-white/25 rounded-lg transition-colors whitespace-nowrap"
                   >
                     <span>Load Script</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -268,7 +266,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                     type="button"
                     onClick={() => downloadTakeWav(take)}
                     aria-label="Download WAV"
-                    className="inline-flex items-center justify-center w-8 h-8 text-[#9b91a8] hover:text-[#f3ede2] bg-[#16121d] border border-[#32273e] hover:border-[#4b3957] rounded-lg transition-colors"
+                    className="inline-flex items-center justify-center w-8 h-8 text-zinc-400 hover:text-[#f4f1ea] bg-[#141418] border border-white/12 hover:border-white/25 rounded-lg transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                   </button>
@@ -277,7 +275,7 @@ export const TakeHistoryView: React.FC<TakeHistoryViewProps> = ({
                     type="button"
                     onClick={() => onDeleteTake(take.id)}
                     aria-label="Delete take"
-                    className="inline-flex items-center justify-center w-8 h-8 text-[#7c718a] hover:text-[#fca5a5] bg-[#16121d] border border-[#32273e] hover:border-[#7f1d1d] rounded-lg transition-colors"
+                    className="inline-flex items-center justify-center w-8 h-8 text-zinc-500 hover:text-[#fca5a5] bg-[#141418] border border-white/12 hover:border-[#7f1d1d] rounded-lg transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

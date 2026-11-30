@@ -1,68 +1,48 @@
-# HEY LABS — AI Voice Studio
+# HEY LABS — Free Open-Source Adam AI Voice & Auto-Text Studio
 
-**HEY LABS** is a multi-voice AI Text-to-Speech studio featuring **27 studio voices**, automatic expressive `[tag]` directing, **Voice Gallery** demos, **WAV** audio downloads, Google + Email/Password sign-in, **Stripe Checkout** + **NayaPay (`03035265794`)** billing, and an Admin IP moderation console.
+**HEY LABS** is a **100% free, open-source (MIT)** AI Text-to-Speech desktop & web studio with **unlimited tokens and unlimited script length for everyone** — featuring **Adam** (deep American baritone) and **27 studio voices**, automatic expressive **Auto-Text** directing (`[calm]`, `[breath]`, `[whispers]`, `[dramatic]`, `[pause]`), **Voice Gallery** demos, local **Take History**, and lossless **WAV** audio downloads.
 
 ---
 
-## Quick Start (Download from GitHub & Run Locally)
+## Use It Free on Your Desktop (2 Easy Ways)
 
-### 1. Prerequisites
-- Install **Node.js 20+** from [nodejs.org](https://nodejs.org/)
-- Get a **Gemini API Key** from [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+### Option 1: 1-Click Desktop App Install (No Terminal Needed)
+1. Open the hosted HEY LABS web app in **Chrome** or **Microsoft Edge**.
+2. Click **Download App** in the top-right bar (or the **Install HEY LABS** icon in the browser address bar).
+3. HEY LABS installs directly onto your **Desktop, Start Menu, or Dock** as a standalone desktop window.
 
-### 2. Configure `.env`
-Copy `.env.example` to `.env` and add your Gemini API key:
+### Option 2: Download from GitHub & Run on Everyone’s Desktop
+1. Click **Code → Download ZIP** on GitHub (or run `git clone https://github.com/hushpixel7/HEYLABS.git`) and extract the folder.
+2. Install **Node.js 20+** from [nodejs.org](https://nodejs.org/) if you do not already have it.
+3. Get a free **Gemini API Key** from [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
+4. Copy `.env.example` to `.env` (or double-click `start.bat` / `Start-HEY-LABS.command` once to auto-create `.env`) and paste your key:
 
 ```env
 GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 APP_URL="http://localhost:3000"
-STRIPE_SECRET_KEY=""
 ```
 
-> **Note:** Never commit `.env` to GitHub (`.gitignore` already excludes `.env*`).
+5. Launch the Desktop App:
+   - **Windows:** Double-click **`start.bat`** — starts HEY LABS and opens it in a standalone desktop app window (`--app=http://localhost:3000`).
+   - **macOS:** Double-click **`Start-HEY-LABS.command`** (first time: right-click → Open, or run `chmod +x Start-HEY-LABS.command`).
+   - **Linux:** Run `chmod +x start.sh && ./start.sh`.
 
-### 3. Start the App
-
-**Windows:**
-Double-click `start.bat` (or run `npm install` then `npm run dev` in Terminal).
-
-**Mac / Linux:**
-```bash
-chmod +x start.sh
-./start.sh
-```
-
-**Or manually on any OS:**
-```bash
-npm install
-npm run dev
-```
-
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+> **Note:** Never commit `.env` to GitHub (`.gitignore` already excludes `.env*`). Your `GEMINI_API_KEY` stays safely on the local server (`server.ts`).
 
 ---
 
-## Deploy Live from GitHub (Render / Cloud Run / Railway)
-
-Because HEY LABS protects your API keys on a Node.js backend (`server.ts`), deploy it on a Node host connected to your GitHub repository (not static GitHub Pages).
-
-- **Render (1-Click Blueprint):** Connect your GitHub repo on [render.com](https://render.com/) — `render.yaml` configures build & start automatically.
-- **Docker / Google Cloud Run / Railway:** Connect your GitHub repo using the included `Dockerfile`.
-- **Manual Build & Start Commands:**
+## Deploy Free Live Hosting from GitHub
+- **Render (1-Click):** Connect this GitHub repository on [render.com](https://render.com/) using `render.yaml`.
+- **Docker / Cloud Run / Railway:** Connect this GitHub repository using the included `Dockerfile`.
+- **Manual Build & Start:**
   - Build: `npm install && npm run build`
   - Start: `NODE_ENV=production npx tsx server.ts`
-- **Environment Variables on Host:**
-  - `GEMINI_API_KEY` (required)
-  - `APP_URL` = your live HTTPS URL (for Stripe redirects & `/sitemap.xml`)
-  - `STRIPE_SECRET_KEY` (optional, for international Stripe card checkout)
-
-### Important Post-Deploy Step for Google Sign-In
-Open **Firebase Console** (`gen-lang-client-0931069899`) → **Authentication** → **Settings** → **Authorized domains** and add your live domain (or `localhost` for local testing).
+  - Set `GEMINI_API_KEY` in host environment secrets.
 
 ---
 
-## Admin & Payments
-- **Free Unlimited Owner & Admin Console:** `hushpixel7@gmail.com` (Google Sign-In)
-- **Plans:** Starter (`$1.00/mo · 30,000 credits`) & Pro (`$11.99/mo · 90 credits`)
-- **Payment Methods:** Credit/Debit Card checkout (`Card Number`, `Expiry`, `CVV`) and Pakistan **EasyPaisa (`03035265794`)** transfer verification inside **HEY LABS Admin**
-- **SEO Endpoints:** `/robots.txt` and `/sitemap.xml` are served automatically
+## Open-Source Features
+- **Adam Voice + 27 Studio Voices:** American, British, narrators, specialists, and character talent.
+- **Auto-Text / Auto-Tag Director:** Automatically injects `[calm]`, `[warmly]`, `[whispers]`, `[breath]`, `[laugh]`, and `[pause]` cues without altering spoken words.
+- **Local IndexedDB Take History + WAV Export:** Replay and export studio WAV audio at any time.
+- **MIT Licensed:** Free to run, modify, fork, and share.
